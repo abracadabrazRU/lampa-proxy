@@ -75,7 +75,7 @@
 
       var tmdb_proxy = {
         name: 'TMDB Proxy Fast',
-        version: '1.1.0',
+        version: '1.2.0',
         description: isRu() ? 'Ускоренное проксирование постеров и API TMDB' : 'Fast TMDB posters and API proxy',
         path_api: 'apitmdb.' + (Manifest.cub_domain || 'cub.rip') + '/3/',
         path_api_backup: 'tmdbapi.bylampa.online/3/'
@@ -147,7 +147,7 @@
 
       if (Lampa.Manifest && Array.isArray(Lampa.Manifest.plugins)) {
         Lampa.Manifest.plugins = Lampa.Manifest.plugins.filter(function (p) { return !(p && p.component === 'tmdb_proxy_fast'); });
-        Lampa.Manifest.plugins.push({ type: 'other', version: '1.1.0', name: 'TMDB Proxy Fast', description: tmdb_proxy.description, component: 'tmdb_proxy_fast' });
+        Lampa.Manifest.plugins.push({ type: 'other', version: '1.2.0', name: 'TMDB Proxy Fast', description: tmdb_proxy.description, component: 'tmdb_proxy_fast' });
       }
     }
 
