@@ -19,10 +19,10 @@
         'nl.imagetmdb.com/',
         'de.imagetmdb.com/',
         'pl.imagetmdb.com/',
-        'lampa.byskaz.ru/tmdb/img/'
+        'tmdbimg.bylampa.online/'
       ];
       
-      if (Account.hasPremium()) {
+      if (Account && typeof Account.hasPremium === 'function' && Account.hasPremium()) {
         Arrays.insert(mirrors, 0, 'imagetmdb.' + Manifest.cub_domain + '/');
       }
 
@@ -91,7 +91,7 @@
         version: '1.0.0',
         description: 'Ускоренное проксирование постеров и API сайта TMDB',
         path_api: 'apitmdb.' + Manifest.cub_domain + '/3/',
-        path_api_backup: 'lampa.byskaz.ru/tmdb/api/3/'
+        path_api_backup: 'tmdbapi.bylampa.online/3/'
       };
 
       var IMG = new ImageMirror();
@@ -138,5 +138,11 @@
 
     }
 
-    init();
+    if (Lampa.Manifest && Array.isArray(Lampa.Manifest.plugins)) {
+      Lampa.Manifest.plugins = Lampa.Manifest.plugins.filter(function (p) { return !(p && p.name === 'TMDB Proxy Fast'); });
+      Lampa.Manifest.plugins.push({ type: 'other', version: '1.0.0', name: 'TMDB Proxy Fast', description: 'Ускоренное проксирование постеров и API TMDB', component: 'tmdb' });
+    }
+    if (window.appready) init();
+    else if (Lampa.Listener && typeof Lampa.Listener.follow === 'function') Lampa.Listener.follow('app', function (e) { if (e.type === 'ready') init(); });
+    else init();
 })();
